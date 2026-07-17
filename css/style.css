@@ -1,0 +1,275 @@
+/* Variabel Warna Dasar sesuai Gambar */
+:root {
+    --bg-gradient: linear-gradient(135deg, #6366f1, #a855f7);
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --primary-color: #4f46e5;
+    --danger-color: #ef4444;
+    --border-color: #e5e7eb;
+}
+
+[data-theme="dark"] {
+    --bg-gradient: linear-gradient(135deg, #1e1b4b, #311042);
+    --card-bg: #1f2937;
+    --text-main: #f9fafb;
+    --text-muted: #9ca3af;
+    --primary-color: #6366f1;
+    --border-color: #374151;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.theme-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 6px 12px;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    backdrop-filter: blur(5px);
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 950px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Card Styling */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    color: var(--text-main);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* 1. Greeting Card */
+.greeting-card {
+    text-align: center;
+}
+#digital-clock {
+    font-size: 3.5rem;
+    font-weight: 400;
+    color: var(--primary-color);
+}
+#current-date {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin: 4px 0 12px 0;
+}
+#greeting-text {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+.name-input-container input {
+    border: none;
+    border-bottom: 1px dashed var(--text-muted);
+    background: transparent;
+    color: var(--text-main);
+    text-align: center;
+    padding: 4px;
+    outline: none;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+/* Layout Grid Utama */
+.main-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 20px;
+}
+.left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Buttons & Inputs */
+input[type="text"], input[type="url"], input[type="number"] {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    outline: none;
+}
+input:focus {
+    border-color: var(--primary-color);
+}
+
+button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    background-color: #e5e7eb;
+    color: #374151;
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+button:hover {
+    opacity: 0.9;
+}
+
+/* 2. Focus Timer */
+.timer-card {
+    text-align: center;
+}
+#timer-display {
+    font-size: 4rem;
+    color: var(--primary-color);
+    margin: 10px 0;
+    font-weight: 400;
+}
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.timer-custom {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+.timer-custom input {
+    width: 55px;
+    text-align: center;
+    padding: 2px 4px;
+}
+
+/* 3. Tasks / To-Do List */
+.todo-input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.todo-input-group input {
+    flex: 1;
+}
+#todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.todo-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.todo-left input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+.todo-item span {
+    color: var(--text-main);
+    font-size: 0.95rem;
+}
+.todo-item.completed span {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+.todo-item .del-btn {
+    background-color: var(--danger-color);
+    color: white;
+    padding: 4px 8px;
+    font-size: 0.8rem;
+}
+
+/* 4. Quick Links */
+.link-input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+.link-input-group input {
+    flex: 1;
+    min-width: 100px;
+}
+#links-container {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.quick-link-wrapper {
+    position: relative;
+    display: inline-block;
+}
+.quick-link-btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 8px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+.link-del-btn {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 16px;
+    height: 16px;
+    background-color: rgba(0,0,0,0.4);
+    color: white;
+    border-radius: 50%;
+    border: none;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+.link-del-btn:hover {
+    background-color: var(--danger-color);
+}
